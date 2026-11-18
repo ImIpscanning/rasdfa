@@ -14,167 +14,167 @@ import { cn } from "@/lib/utils";
 const DSL_FIELDS: { name: string; desc: string; ops: { op: string; desc: string }[] }[] = [
   {
     name: "domain",
-    desc: "域名（根域名/子域名/服务域名）",
+    desc: "Dominio (principal, subdominio o servicio)",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "ip",
-    desc: "IPv4/IPv6 地址",
+    desc: "Dirección IPv4/IPv6",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "url",
-    desc: "完整 URL（服务/接口）",
+    desc: "URL completa (servicio o endpoint)",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "root_domain",
-    desc: "根域名",
+    desc: "Dominio raíz",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "page_title",
-    desc: "页面标题（HTTP 服务）",
+    desc: "Título de página (servicio HTTP)",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "icp",
-    desc: "ICP 备案号",
+    desc: "Número de registro ICP",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "service_name",
-    desc: "服务名称（非 HTTP 服务）",
+    desc: "Nombre del servicio (no HTTP)",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "app_name",
-    desc: "应用名称",
+    desc: "Nombre de app",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "bundle_id",
-    desc: "应用 Bundle ID",
+    desc: "Identificador Bundle ID de app",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "category",
-    desc: "应用分类",
+    desc: "Categoría de app",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "app_icp",
-    desc: "应用 ICP 备案",
+    desc: "Registro ICP de aplicación",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "method",
-    desc: "HTTP 方法 GET/POST/PUT/…",
+    desc: "Método HTTP GET/POST/PUT/…",
     ops: [
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "service_type",
-    desc: "服务类型：http | other",
+    desc: "Tipo de servicio: http | other",
     ops: [
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "record_type",
-    desc: "DNS 解析类型 A/CNAME/MX/…",
+    desc: "Tipo de registro DNS A/CNAME/MX/…",
     ops: [
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "technology",
-    desc: "技术指纹（数组字段）",
+    desc: "Huella tecnológica (campo de lista)",
     ops: [
-      { op: "=", desc: "模糊匹配" },
-      { op: "==", desc: "精确匹配" },
-      { op: "!=", desc: "排除" },
+      { op: "=", desc: "Coincidencia parcial" },
+      { op: "==", desc: "Coincidencia exacta" },
+      { op: "!=", desc: "Excluir" },
     ],
   },
   {
     name: "port",
-    desc: "端口号（整数）",
+    desc: "Número de puerto (entero)",
     ops: [
-      { op: "==", desc: "等于" },
-      { op: "!=", desc: "不等于" },
-      { op: ">", desc: "大于" },
-      { op: ">=", desc: "大于等于" },
-      { op: "<", desc: "小于" },
-      { op: "<=", desc: "小于等于" },
+      { op: "==", desc: "Igual a" },
+      { op: "!=", desc: "Distinto de" },
+      { op: ">", desc: "Mayor que" },
+      { op: ">=", desc: "Mayor o igual" },
+      { op: "<", desc: "Menor que" },
+      { op: "<=", desc: "Menor o igual" },
     ],
   },
   {
     name: "status_code",
-    desc: "HTTP 状态码（整数）",
+    desc: "Código de estado HTTP (entero)",
     ops: [
-      { op: "==", desc: "等于" },
-      { op: "!=", desc: "不等于" },
-      { op: ">", desc: "大于" },
-      { op: ">=", desc: "大于等于" },
-      { op: "<", desc: "小于" },
-      { op: "<=", desc: "小于等于" },
+      { op: "==", desc: "Igual a" },
+      { op: "!=", desc: "Distinto de" },
+      { op: ">", desc: "Mayor que" },
+      { op: ">=", desc: "Mayor o igual" },
+      { op: "<", desc: "Menor que" },
+      { op: "<=", desc: "Menor o igual" },
     ],
   },
-  { name: "company_id", desc: "归属企业 ID（整数）", ops: [{ op: "==", desc: "等于" }] },
-  { name: "task_id", desc: "来源任务 ID（整数）", ops: [{ op: "==", desc: "等于" }] },
+  { name: "company_id", desc: "ID de empresa asociada (entero)", ops: [{ op: "==", desc: "Igual a" }] },
+  { name: "task_id", desc: "ID de tarea de origen (entero)", ops: [{ op: "==", desc: "Igual a" }] },
 ];
 
 const LOGIC_OPS = [
-  { label: "AND", desc: "且（两个条件都满足）" },
-  { label: "OR", desc: "或（满足其中之一）" },
+  { label: "AND", desc: "Y (ambas condiciones)" },
+  { label: "OR", desc: "O (al menos una condición)" },
 ];
 
 interface DslSuggestion {
@@ -261,7 +261,7 @@ const KIND_STYLE: Record<string, string> = {
 };
 
 // AssetDslSearch is the shared DSL search box: a monospace input with a
-// field/operator/logic autocomplete popover and a status line ("找到 N 条" /
+// field/operator/logic autocomplete popover and a status line ("Encontrados: N resultados" /
 // error / loading). Used by both the global asset view and the per-task view.
 export function AssetDslSearch({
   query,
@@ -341,7 +341,7 @@ export function AssetDslSearch({
         <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           ref={inputRef}
-          placeholder="DSL 搜索：domain=example AND status_code>=400"
+          placeholder="Búsqueda DSL: domain=example AND status_code>=400"
           value={query}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
@@ -375,7 +375,7 @@ export function AssetDslSearch({
       </div>
       {query.trim() && !open && (
         <p className="pl-1 text-[11px] text-muted-foreground">
-          {loading ? "搜索中…" : error ? <span className="text-destructive">{error}</span> : `找到 ${count ?? 0} 条`}
+          {loading ? "Buscando…" : error ? <span className="text-destructive">{error}</span> : `Encontrados: ${count ?? 0} resultados`}
         </p>
       )}
     </div>
