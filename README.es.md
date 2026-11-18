@@ -1,6 +1,6 @@
 # ARTEX — Información en español
 
-> **Estado de la traducción:** parcial. Esta página ofrece una descripción general del proyecto. La interfaz básica (navegación, acceso y preferencias) se ha traducido en la rama de localización; muchas pantallas avanzadas y documentos técnicos todavía conservan su idioma original.
+> **Estado de la traducción:** parcial. Los textos generales de numerosas pantallas están traducidos al español en la rama `main`. Persisten elementos en chino o inglés en módulos técnicos especializados y documentación original. No se debe considerar una localización completa al 100 %.
 
 ## ¿Qué es ARTEX?
 
@@ -25,8 +25,13 @@ Se han traducido los textos generales de la interfaz relacionados con:
 - Condiciones de uso visibles durante el acceso.
 - Configuración de apariencia (temas, diseño, fuentes y barra lateral).
 - Mensajes de página no encontrada, ayudas y avisos de actualización.
+- Panel general, estados, fechas y estadísticas.
+- Listados de tareas, activos y hallazgos, filtros, paginación y exportación.
+- Conversaciones y paneles generales de información.
+- Revisiones de hallazgos, enlaces a evidencias y visualización de registros.
+- Configuración general de modelos y algunos formularios de administración.
 
-**Importante:** esta es una primera fase. No se han traducido todos los textos del producto ni las guías técnicas avanzadas.
+**Importante:** los identificadores, comandos, rutas, formatos, claves técnicas y cadenas internas que intervienen en el funcionamiento se mantienen intactos. No se han traducido por completo los módulos especializados de ejecución, las instrucciones operativas ni todas las guías técnicas. La comprobación de tipos de TypeScript se realizó correctamente para los cambios revisados; esto no sustituye las pruebas funcionales.
 
 ## Licencia
 
