@@ -687,7 +687,7 @@ function ChatView({
     let li = 0,
       lo = 0,
       lcr = 0;
-    let turns = 0; // agent 循环rondas次 = 模型调用次数（每次一条 kind='usage'）
+    let turns = 0; // rondas del agente = 模型调用次数（每次一条 kind='usage'）
     for (const a of messages) {
       if (a.kind === "result") {
         i += a.input_tokens ?? 0;
@@ -778,7 +778,7 @@ function ChatView({
         <SideQuestionButton side={side} />
         <div className="text-muted-foreground ml-auto flex min-w-0 max-w-full items-center justify-end gap-x-3 gap-y-1 text-xs max-sm:w-full max-sm:flex-wrap">
           {tokenTotal.turns > 0 && (
-            <span title="agent 循环rondas次（模型调用次数）" className="tabular-nums">
+            <span title="Rondas del agente (número de llamadas al modelo)" className="tabular-nums">
               {tokenTotal.turns} rondas
             </span>
           )}
