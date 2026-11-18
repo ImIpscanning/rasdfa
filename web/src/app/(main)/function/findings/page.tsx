@@ -314,7 +314,7 @@ export default function FindingsPage() {
   // 资产视图右侧列表 = 平铺列表 + 选中子树的筛选,所以两个视图Total:用一份列表Estado。
   const activeAssetScope = view === "asset" ? assetScope : null;
 
-  // loadFlat 拉取平铺视图的当前页;task 筛选交给后端,与分组视图Total:用同一批筛选registros件。
+  // loadFlat 拉取平铺视图的当前页;task 筛选交给后端,与分组视图Total:用同一批筛选条件。
   const loadFlat = React.useCallback(async () => {
     const requestFilter = filterFingerprint;
     if (activeFilterFingerprint.current !== requestFilter) return;
@@ -786,7 +786,7 @@ export default function FindingsPage() {
     onDelete: deleteFinding,
   };
 
-  // 平铺视图与资产视图右侧是同一张表 + 同一份分页,只是筛选registros件不同。
+  // 平铺视图与资产视图右侧是同一张表 + 同一份分页,只是筛选条件不同。
   const flatListCard = (
     <Card className="gap-0 py-0">
       <CardContent className="px-0">
@@ -1173,7 +1173,7 @@ export default function FindingsPage() {
                 value={deepenDescription}
                 onChange={(event) => setDeepenDescription(event.target.value)}
                 maxLength={4000}
-                placeholder="描述需要验证的利用路径、边界registros件、目标或期望证据"
+                placeholder="描述需要验证的利用路径、边界条件、目标或期望证据"
                 disabled={deepening}
               />
               <FieldDescription className="flex justify-between gap-3">
