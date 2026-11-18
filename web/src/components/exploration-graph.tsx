@@ -327,7 +327,7 @@ function ExploreNode({ data, selected }: NodeProps<ExploreRFNode>) {
         </div>
         <div className="flex items-center justify-between gap-2 px-3 pb-2.5">
           {n.inherited && n.source_task_id ? (
-            <Badge variant="outline" className="max-w-32 truncate" title={`Heredado de la tarea #${n.source_task_id}，只读`}>
+            <Badge variant="outline" className="max-w-32 truncate" title={`Heredado de la tarea #${n.source_task_id} · Solo lectura`}>
               Origen #{n.source_task_id}
             </Badge>
           ) : showState ? (
@@ -424,7 +424,7 @@ function NodeDetailSheet({
                     <span className="font-mono text-xs">{node.origin}</span>
                   </DetailRow>
                   {node.inherited && node.source_task_id && (
-                    <DetailRow label="Origen任务">
+                    <DetailRow label="Tarea de origen">
                       <span className="font-mono text-xs">#{node.source_task_id}(heredado, solo lectura)</span>
                     </DetailRow>
                   )}
