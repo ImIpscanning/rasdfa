@@ -343,7 +343,7 @@ export default function TrafficPage() {
                   setPickerOpen(false);
                 }}
               >
-                Eliminar选中（{selectedHosts.length}）
+                Eliminar seleccionados（{selectedHosts.length}）
               </Button>
             </div>
           </PopoverContent>
@@ -360,7 +360,7 @@ export default function TrafficPage() {
           onClick={() => setDeleteMode("filter")}
         >
           <Trash2Icon className="size-3.5" />
-          Eliminar该目标
+          Eliminar este destino
         </Button>
         <div className="relative max-w-sm flex-1">
           <SearchIcon className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
