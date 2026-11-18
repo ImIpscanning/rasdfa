@@ -772,7 +772,7 @@ export default function AssetsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Confirmar eliminación</AlertDialogTitle>
             <AlertDialogDescription>
-              将永久删除 <span className="font-semibold tabular-nums">{deleteIds.length}</span>{" "}
+              Se eliminarán permanentemente <span className="font-semibold tabular-nums">{deleteIds.length}</span>{" "}
               registros de activos. Esta acción no se puede deshacer.
             </AlertDialogDescription>
           </AlertDialogHeader>
