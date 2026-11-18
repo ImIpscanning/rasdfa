@@ -239,7 +239,7 @@ export function TrafficPickerDialog({
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm">
-              Seleccionados: {selected.size} registros · Total: {data?.total ?? 0} 条
+              Seleccionados: {selected.size} registros · Total: {data?.total ?? 0} registros
             </span>
             <div className="flex items-center gap-2">
               <Button
