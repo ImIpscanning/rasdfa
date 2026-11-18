@@ -276,7 +276,7 @@ function PoolSheet({
                 })}
                 {chain.length === 0 && (
                   <div className="rounded-lg border border-dashed p-4 text-center text-muted-foreground text-sm">
-                    暂无配置
+                    No hay configuraciones
                   </div>
                 )}
               </div>
