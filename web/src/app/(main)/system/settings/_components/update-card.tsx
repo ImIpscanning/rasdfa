@@ -319,7 +319,7 @@ export function UpdateCard() {
         </div>
 
         <p className="text-xs text-muted-foreground">
-          La actualización automática requiere un script de supervisión. Inicia ARTEX mediante <span className="font-mono">start.sh</span>（Windows 为
+          La actualización automática requiere un script de supervisión. Inicia ARTEX mediante <span className="font-mono">start.sh</span>(en Windows: 
           <span className="font-mono"> start.bat</span>）para iniciarlo. Si ejecutas el binario directamente, no se reiniciará automáticamente.
         </p>
       </CardContent>
