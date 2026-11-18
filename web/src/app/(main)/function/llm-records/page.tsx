@@ -95,7 +95,7 @@ function CopyButton({ text }: { text: string }) {
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); } catch { /* 忽略：不支持则静默 */ }
+      try { document.execCommand("copy"); } catch { /* Silenciar si esta función no está disponible. */ }
       document.body.removeChild(ta);
     }
     setCopied(true);
