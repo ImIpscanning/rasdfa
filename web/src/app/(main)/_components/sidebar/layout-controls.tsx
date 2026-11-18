@@ -20,24 +20,24 @@ import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import { persistPreference } from "@/lib/preferences/preferences-storage";
 import { THEME_PRESET_OPTIONS, type ThemeMode, type ThemePreset } from "@/lib/preferences/theme";
 import { applyThemePreset } from "@/lib/preferences/theme-utils";
-import { usePreferenciasStore } from "@/stores/preferences/preferences-provider";
+import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 export function LayoutControls() {
-  const themeMode = usePreferenciasStore((s) => s.themeMode);
-  const resolvedThemeMode = usePreferenciasStore((s) => s.resolvedThemeMode);
-  const setThemeMode = usePreferenciasStore((s) => s.setThemeMode);
-  const themePreset = usePreferenciasStore((s) => s.themePreset);
-  const setThemePreset = usePreferenciasStore((s) => s.setThemePreset);
-  const contentLayout = usePreferenciasStore((s) => s.contentLayout);
-  const setContentLayout = usePreferenciasStore((s) => s.setContentLayout);
-  const navbarStyle = usePreferenciasStore((s) => s.navbarStyle);
-  const setNavbarStyle = usePreferenciasStore((s) => s.setNavbarStyle);
-  const variant = usePreferenciasStore((s) => s.sidebarVariant);
-  const setSidebarVariant = usePreferenciasStore((s) => s.setSidebarVariant);
-  const collapsible = usePreferenciasStore((s) => s.sidebarCollapsible);
-  const setSidebarCollapsible = usePreferenciasStore((s) => s.setSidebarCollapsible);
-  const font = usePreferenciasStore((s) => s.font);
-  const setFont = usePreferenciasStore((s) => s.setFont);
+  const themeMode = usePreferencesStore((s) => s.themeMode);
+  const resolvedThemeMode = usePreferencesStore((s) => s.resolvedThemeMode);
+  const setThemeMode = usePreferencesStore((s) => s.setThemeMode);
+  const themePreset = usePreferencesStore((s) => s.themePreset);
+  const setThemePreset = usePreferencesStore((s) => s.setThemePreset);
+  const contentLayout = usePreferencesStore((s) => s.contentLayout);
+  const setContentLayout = usePreferencesStore((s) => s.setContentLayout);
+  const navbarStyle = usePreferencesStore((s) => s.navbarStyle);
+  const setNavbarStyle = usePreferencesStore((s) => s.setNavbarStyle);
+  const variant = usePreferencesStore((s) => s.sidebarVariant);
+  const setSidebarVariant = usePreferencesStore((s) => s.setSidebarVariant);
+  const collapsible = usePreferencesStore((s) => s.sidebarCollapsible);
+  const setSidebarCollapsible = usePreferencesStore((s) => s.setSidebarCollapsible);
+  const font = usePreferencesStore((s) => s.font);
+  const setFont = usePreferencesStore((s) => s.setFont);
 
   const onThemePresetChange = (preset: ThemePreset) => {
     applyThemePreset(preset);
