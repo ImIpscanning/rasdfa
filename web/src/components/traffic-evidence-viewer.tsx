@@ -101,7 +101,7 @@ export function TrafficEvidenceViewer({
                         .catch((e: Error) => toast.error(e.message))
                     }
                   >
-                    Descargar contenido completo de la{side === "request" ? "solicitud" : "respuesta"}正文
+                    Descargar contenido completo de la{side === "request" ? "solicitud" : "respuesta"}
                   </Button>
                 </div>
                 <HttpCodeBlock
