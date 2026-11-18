@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/validar-traduccion.yml"
+      - "web/src/**"
   workflow_dispatch:
 
 permissions:
