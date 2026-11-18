@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/button";
 import { cn, copyText } from "@/lib/utils";
 
 type CopyButtonProps = {
-  // 要Copiar的文本;为空则按钮禁用。
+  // Text to copy; the button is disabled when empty.
   text: string | null | undefined;
-  // Copiar成功后的 toast 文案,默认「Copiado」。
+  // Toast message after a successful copy, defaulting to Copiado.
   successMessage?: string;
   label?: React.ReactNode;
   size?: React.ComponentProps<typeof Button>["size"];
@@ -19,8 +19,8 @@ type CopyButtonProps = {
   className?: string;
 };
 
-// CopyButton 统一的「Copiar到剪贴板」按钮:内置成功/失败反馈,并在 HTTP 非安全上下文
-// 下自动降级(见 copyText)。
+// Reusable copy-to-clipboard button with success/failure notifications and a fallback for non-secure HTTP contexts.
+// See copyText for its fallback implementation.
 export function CopyButton({
   text,
   successMessage = "Copiado",
