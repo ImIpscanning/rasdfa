@@ -549,7 +549,7 @@ export default function TasksPage() {
       try {
         const result = await api.controlTask(id, action);
         toast.success(
-          action === "pause" ? `任务 #${id} en pausa` : `任务 #${id} reanudada${result.queued ? "，añadida a la cola" : ""}`,
+          action === "pause" ? `Tarea #${id} en pausa` : `Tarea #${id} reanudada${result.queued ? "，añadida a la cola" : ""}`,
         );
       } catch (e) {
         toast.error(`${action === "pause" ? "Pausar" : "Reanudar"}Fallido：${(e as Error).message}`);
@@ -566,7 +566,7 @@ export default function TasksPage() {
     async (task: Task, name: string) => {
       try {
         await api.renameTask(task.id, name);
-        toast.success(`任务 #${task.id} renombrada`);
+        toast.success(`Tarea #${task.id} renombrada`);
         lastRef.current = "";
         load();
       } catch (error) {
@@ -582,11 +582,11 @@ export default function TasksPage() {
       const pinned = taskIsPinned(task);
       try {
         await api.pinTask(task.id, !pinned);
-        toast.success(pinned ? `任务 #${task.id} desfijada` : `任务 #${task.id} fijada`);
+        toast.success(pinned ? `Tarea #${task.id} desfijada` : `Tarea #${task.id} fijada`);
         lastRef.current = "";
         load();
       } catch (error) {
-        toast.error(`${pinned ? "Cancelar置顶" : "置顶"}Fallido：${(error as Error).message}`);
+        toast.error(`${pinned ? "Desfijar" : "Fijar"}Fallido：${(error as Error).message}`);
         throw error;
       }
     },
@@ -597,7 +597,7 @@ export default function TasksPage() {
     async (task: Task) => {
       try {
         await api.archiveTask(task.id);
-        toast.success(`任务 #${task.id} añadida a la cola de archivado`);
+        toast.success(`Tarea #${task.id} añadida a la cola de archivado`);
         setActiveTab("archived");
         lastRef.current = "";
         load();
@@ -649,7 +649,7 @@ export default function TasksPage() {
           return next;
         });
         const details = deleteDetails(total);
-        const summary = `已Eliminar ${deleted.length} 个任务` + (details.length > 0 ? `（${details.join("，")}）` : "");
+        const summary = `Se eliminaron ${deleted.length} tareas` + (details.length > 0 ? `（${details.join("，")}）` : "");
         if (warnings.length > 0) {
           toast.warning(`${summary}；No se pudieron limpiar algunos datos externos: ${warnings.join("；")}`);
         } else {
@@ -661,7 +661,7 @@ export default function TasksPage() {
           .slice(0, 3)
           .map((f) => `#${f.id}（${f.message}）`)
           .join("；");
-        toast.error(`${failed.length} 个任务Error al eliminar: ${head}${failed.length > 3 ? " 等" : ""}`);
+        toast.error(`${failed.length} tareas no pudieron eliminarse:  ${head}${failed.length > 3 ? " 等" : ""}`);
       }
       load();
     },
@@ -687,10 +687,10 @@ export default function TasksPage() {
     const result = await api.archiveTasks(archivableTaskIDs);
     const succeeded = result.items.filter((item) => item.ok);
     const failed = result.items.filter((item) => !item.ok);
-    if (succeeded.length > 0) toast.success(`Se movieron ${succeeded.length} 个任务加入Archivar队列`);
+    if (succeeded.length > 0) toast.success(`Se añadieron ${succeeded.length} tareas a la cola de archivado`);
     if (failed.length > 0) {
       toast.error(
-        `${failed.length} 个任务无法Archivar：${failed
+        `${failed.length} tareas no se pudieron archivar: ${failed
           .slice(0, 3)
           .map((item) => `#${item.id}（${item.error || "El estado ha cambiado"}）`)
           .join("；")}`,
@@ -717,8 +717,8 @@ export default function TasksPage() {
         if (succeeded.length > 0) {
           toast.success(
             action === "pause"
-              ? `en pausa ${succeeded.length} 个任务`
-              : `reanudada ${succeeded.length} 个任务${succeeded.some((item) => item.queued) ? "，部分任务añadida a la cola" : ""}`,
+              ? `Se pausaron ${succeeded.length} tareas`
+              : `Se reanudaron ${succeeded.length} tareas${succeeded.some((item) => item.queued) ? "，部分任务añadida a la cola" : ""}`,
           );
         }
         if (failed.length > 0) {
@@ -726,7 +726,7 @@ export default function TasksPage() {
             .slice(0, 3)
             .map((item) => `#${item.id}（${item.error || "El estado ha cambiado"}）`)
             .join("；");
-          toast.error(`${failed.length} 个任务AccionesFallido：${details}${failed.length > 3 ? " 等" : ""}`);
+          toast.error(`${failed.length} tareas no pudieron procesarse: ${details}${failed.length > 3 ? " 等" : ""}`);
         }
         lastRef.current = "";
         load();
@@ -755,7 +755,7 @@ export default function TasksPage() {
         const failed = result.items.filter((item) => !item.ok);
         const target = result.category?.name ?? "Sin categoría";
         if (succeeded.length > 0) {
-          toast.success(`Se movieron ${succeeded.length} 个任务移动到「${target}」`);
+          toast.success(`Se movieron ${succeeded.length} tareas a「${target}」`);
           setSelectedIds(new Set());
         }
         if (failed.length > 0) {
@@ -763,7 +763,7 @@ export default function TasksPage() {
             .slice(0, 3)
             .map((item) => `#${item.id}（${item.error || "La tarea ya no existe"}）`)
             .join("；");
-          toast.error(`${failed.length} 个任务未能移动：${details}${failed.length > 3 ? " 等" : ""}`);
+          toast.error(`${failed.length} tareas no pudieron moverse: ${details}${failed.length > 3 ? " 等" : ""}`);
         }
         refreshCategoriesAndTasks();
       } catch (error) {
@@ -1088,7 +1088,7 @@ function ConcurrencySettingsDialog() {
     setSaving(true);
     try {
       await api.setSettings({ task_concurrency_enabled: enabled, task_concurrency_limit: nextLimit });
-      toast.success(enabled ? `已开启并发限制：最多同时运行 ${nextLimit} 个任务` : "已Cerrar任务并发限制");
+      toast.success(enabled ? `Límite de concurrencia activado: máximo ${nextLimit} tareas` : "Límite de concurrencia desactivado");
       setOpen(false);
     } catch (error) {
       toast.error(`GuardarFallido：${(error as Error).message}`);
@@ -1315,7 +1315,7 @@ function TaskNameEditor({ task, onRename }: { task: Task; onRename: (task: Task,
           maxLength={200}
           autoFocus
           disabled={saving}
-          aria-label={`任务 #${task.id} Nombre`}
+          aria-label={`Tarea #${task.id} Nombre`}
           className="h-7 min-w-28 max-w-48 px-2 font-medium"
           onFocus={(event) => event.currentTarget.select()}
           onChange={(event) => setName(event.target.value)}
@@ -1350,7 +1350,7 @@ function TaskNameEditor({ task, onRename }: { task: Task; onRename: (task: Task,
         variant="ghost"
         size="icon-xs"
         className="shrink-0 opacity-100 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
-        aria-label={`重命名任务 #${task.id}`}
+        aria-label={`重命名Tarea #${task.id}`}
         title="重命名"
         onClick={() => {
           setName(task.name ?? "");
@@ -1379,8 +1379,8 @@ function TaskPinAction({ task, onTogglePinned }: { task: Task; onTogglePinned: (
       variant="ghost"
       size="icon"
       disabled={pinning}
-      aria-label={pinned ? `Cancelar置顶任务 #${task.id}` : `置顶任务 #${task.id}`}
-      title={pinned ? "Cancelar置顶" : "置顶"}
+      aria-label={pinned ? `DesfijarTarea #${task.id}` : `Fijar tarea #${task.id}`}
+      title={pinned ? "Desfijar" : "Fijar"}
       onClick={async () => {
         setPinning(true);
         try {
@@ -1440,7 +1440,7 @@ function archiveBlockReason(task: Task): string {
   if (task.queued) return "En cola的任务必须先Pausar";
   if (!ARCHIVABLE_STATUSES.has(task.status)) return "En ejecución或尚未结束的任务必须先Pausar";
   if (task.archive_blocked_by_task_id) {
-    return `任务被未Archivar任务 #${task.archive_blocked_by_task_id} 直接继承，请先Archivar依赖任务`;
+    return `任务被未Archivar tarea #${task.archive_blocked_by_task_id} 直接继承，请先Archivar依赖任务`;
   }
   return "";
 }
@@ -1461,7 +1461,7 @@ function ArchiveConfirmDialog({
       <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{count === 1 ? "Archivar任务" : `Archivar ${count} 个任务`}</AlertDialogTitle>
+          <AlertDialogTitle>{count === 1 ? "Archivar tarea" : `Archivar ${count} tareas`}</AlertDialogTitle>
           <AlertDialogDescription className="[overflow-wrap:anywhere]">
             Archivar会停止任务调度，将图谱、LLM 历史、文件以及独占资产和流量压缩到本地冷存储。Archivar完成后可从“Archivadas”中Restaurar。
           </AlertDialogDescription>
@@ -1493,7 +1493,7 @@ function ArchiveConfirmDialog({
 function TaskArchiveAction({ task, onArchive }: { task: Task; onArchive: (task: Task) => Promise<void> }) {
   const reason = archiveBlockReason(task);
   const trigger = (
-    <Button size="icon" variant="ghost" disabled={Boolean(reason)} aria-label={`Archivar任务 #${task.id}`}>
+    <Button size="icon" variant="ghost" disabled={Boolean(reason)} aria-label={`Archivar tarea #${task.id}`}>
       <ArchiveIcon />
     </Button>
   );
@@ -1588,9 +1588,9 @@ function ArchiveDeleteDialog({
       <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>永久Eliminar {archives.length} 个任务Archivar？</AlertDialogTitle>
+          <AlertDialogTitle>Eliminar definitivamente {archives.length} archivos de tarea?</AlertDialogTitle>
           <AlertDialogDescription className="[overflow-wrap:anywhere]">
-            将永久Eliminar约 {formatArchiveBytes(bytes)} 的Archivar包及 {rows.toLocaleString()} 条关联数据快照。此Acciones不可Restaurar。
+            将Eliminar definitivamente约 {formatArchiveBytes(bytes)} 的Archivar包及 {rows.toLocaleString()} 条关联数据快照。此Acciones不可Restaurar。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -1610,7 +1610,7 @@ function ArchiveDeleteDialog({
             }}
           >
             {pending && <Spinner data-icon="inline-start" />}
-            永久Eliminar
+            Eliminar definitivamente
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -1712,8 +1712,8 @@ function TaskArchivesPanel({ onChanged }: { onChanged: () => void }) {
         const archiveID = Number(item.archive_id ?? item.id);
         if (item.ok && Number.isSafeInteger(archiveID) && archiveID > 0) pendingRestoreIDs.current.add(archiveID);
       }
-      if (succeeded > 0) toast.success(`Se movieron ${succeeded} 个任务加入Restaurar队列`);
-      if (failed > 0) toast.error(`${failed} 个任务无法Restaurar`);
+      if (succeeded > 0) toast.success(`Se añadieron ${succeeded} tareas a la cola de restauración`);
+      if (failed > 0) toast.error(`${failed} tareas no pudieron restaurarse`);
       afterAction();
     } catch (error) {
       toast.error(`Error al restaurar: ${(error as Error).message}`);
@@ -1737,7 +1737,7 @@ function TaskArchivesPanel({ onChanged }: { onChanged: () => void }) {
           : await api.deleteTaskArchives(items.map((archive) => archive.id));
       const succeeded = result.items.filter((item) => item.ok).length;
       const failed = result.items.length - succeeded;
-      if (succeeded > 0) toast.success(`Se movieron ${succeeded} 个Archivar加入永久Eliminar队列`);
+      if (succeeded > 0) toast.success(`Se movieron ${succeeded} 个Archivar加入Eliminar definitivamente队列`);
       if (failed > 0) toast.error(`${failed} 个Archivar无法Eliminar`);
       afterAction();
     } catch (error) {
@@ -1817,7 +1817,7 @@ function TaskArchivesPanel({ onChanged }: { onChanged: () => void }) {
                   trigger={
                     <Button size="sm" variant="destructive">
                       <Trash2Icon data-icon="inline-start" />
-                      永久Eliminar {deletable.length}
+                      Eliminar definitivamente {deletable.length}
                     </Button>
                   }
                 />
@@ -1884,7 +1884,7 @@ function TaskArchivesPanel({ onChanged }: { onChanged: () => void }) {
                     <TableCell className="max-w-sm">
                       <div className="flex min-w-0 flex-col gap-0.5">
                         <span className="truncate font-medium">
-                          {archive.task_name || archive.task_description || `任务 #${archive.task_id}`}
+                          {archive.task_name || archive.task_description || `Tarea #${archive.task_id}`}
                         </span>
                         <span className="text-muted-foreground truncate text-xs">
                           #{archive.task_id} · {archive.task_description}
@@ -1954,7 +1954,7 @@ function TaskArchivesPanel({ onChanged }: { onChanged: () => void }) {
                             archives={[archive]}
                             onConfirm={() => deleteMany([archive])}
                             trigger={
-                              <Button size="icon" variant="ghost" aria-label="Eliminar archivo definitivamente" title="永久Eliminar">
+                              <Button size="icon" variant="ghost" aria-label="Eliminar archivo definitivamente" title="Eliminar definitivamente">
                                 <Trash2Icon />
                               </Button>
                             }
@@ -2159,7 +2159,7 @@ function DeleteTaskDialog({
             ) : (
               "esta tarea"
             )}
-            的执行记录与探索链路将被永久Eliminar。
+            的执行记录与探索链路将被Eliminar definitivamente。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <DeleteOptionFields idPrefix={task.id} options={options} onOptionsChange={setOptions} disabled={deleting} />
@@ -2217,7 +2217,7 @@ function MoveTasksCategoryDialog({
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>修改所选 {count} 个任务的Categoría</DialogTitle>
+          <DialogTitle>修改所选 {count} tareas的Categoría</DialogTitle>
           <DialogDescription>ObjetivoCategoría对所选任务统一生效；选「Sin categoría」会把它们移出当前Categoría。</DialogDescription>
         </DialogHeader>
         <Field>
@@ -2301,9 +2301,9 @@ function BulkDeleteTasksDialog({
       </AlertDialogTrigger>
       <AlertDialogContent className="max-h-[85vh] overflow-y-auto">
         <AlertDialogHeader>
-          <AlertDialogTitle>Confirmar eliminación所选 {ids.length} 个任务？</AlertDialogTitle>
+          <AlertDialogTitle>¿Eliminar las {ids.length} tareas？</AlertDialogTitle>
           <AlertDialogDescription>
-            这些任务的执行记录与探索链路将被永久Eliminar，下方清理选项对所选任务统一生效。
+            这些任务的执行记录与探索链路将被Eliminar definitivamente，下方清理选项对所选任务统一生效。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="text-muted-foreground flex flex-wrap gap-1 text-xs">
@@ -2326,7 +2326,7 @@ function BulkDeleteTasksDialog({
             }}
           >
             {deleting && <Spinner data-icon="inline-start" />}
-            {deleting ? `Eliminando ${done}/${ids.length}` : `Eliminar ${ids.length} 个任务`}
+            {deleting ? `Eliminando ${done}/${ids.length}` : `Eliminar ${ids.length} tareas`}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -2376,7 +2376,7 @@ function SourceTaskPicker({
         </ComboboxValue>
         <ComboboxChipsInput
           id="source-tasks"
-          placeholder={atLimit ? `最多关联 ${MAX_SOURCE_TASKS} 个任务` : "Buscar任务 ID、Descripción或Objetivo"}
+          placeholder={atLimit ? `最多关联 ${MAX_SOURCE_TASKS} tareas` : "Buscar ID, descripción u objetivo de la tarea"}
           disabled={atLimit}
         />
       </ComboboxChips>
@@ -2644,7 +2644,7 @@ function CategoryDropTarget({
       onClick={onSelect}
     >
       <span className="block truncate font-medium text-sm">{name}</span>
-      <span className="block truncate text-muted-foreground text-xs">{isOver ? "Suelta para mover" : `${count} 个任务`}</span>
+      <span className="block truncate text-muted-foreground text-xs">{isOver ? "Suelta para mover" : `${count} tareas`}</span>
     </button>
   );
 }
@@ -2679,7 +2679,7 @@ function DraggableCategoryTask({ task, disabled, moving }: { task: Task; disable
       <ItemContent className="min-w-0">
         <ItemTitle className="w-full min-w-0">
           <Link href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`} className="truncate hover:underline">
-            {task.name?.trim() || task.description || `任务 #${task.id}`}
+            {task.name?.trim() || task.description || `Tarea #${task.id}`}
           </Link>
         </ItemTitle>
         <ItemDescription className="line-clamp-1">
@@ -2701,7 +2701,7 @@ function CategoryTaskDragPreview({ task }: { task: Task }) {
       </ItemMedia>
       <ItemContent className="min-w-0">
         <ItemTitle className="w-full min-w-0 truncate">
-          {task.name?.trim() || task.description || `任务 #${task.id}`}
+          {task.name?.trim() || task.description || `Tarea #${task.id}`}
         </ItemTitle>
         <ItemDescription className="line-clamp-1">#{task.id}</ItemDescription>
       </ItemContent>
@@ -2838,7 +2838,7 @@ function CategoryManagementSheet({
     try {
       await api.updateTaskCategory(task.id, category?.id);
       onTaskMoved(task.id, category);
-      toast.success(`任务 #${task.id} 已移至「${category?.name ?? "Sin categoría"}」`);
+      toast.success(`Tarea #${task.id} 已移至「${category?.name ?? "Sin categoría"}」`);
     } catch (error) {
       toast.error(`Error al mover la tarea: ${(error as Error).message}`);
     } finally {
@@ -3275,7 +3275,7 @@ function CreateTaskSheet({
               </FieldDescription>
             </Field>
             <Field>
-              <FieldLabel htmlFor="llm-profiles">LLM 配置链</FieldLabel>
+              <FieldLabel htmlFor="llm-profiles">Cadena de configuración LLM</FieldLabel>
               <TaskLLMProfileChain
                 profiles={profiles}
                 value={llmProfileIDs}
